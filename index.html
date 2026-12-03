@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ole' Irish Pub | Authentic Irish Food & Pints in Myrtle Beach, SC</title>
+<meta name="description" content="The Ole' Irish Pub in Myrtle Beach, SC. Fish 'n Chips, Shepherd's Pie, Bangers & Mash, cold pints and the game on. 1005 Withers Drive. Call 843-712-2058.">
+<meta property="og:title" content="The Ole' Irish Pub – Welcome Home, Friends">
+<meta property="og:description" content="Authentic Irish food with a modern twist in the heart of Myrtle Beach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BarOrPub","name":"The Ole' Irish Pub","servesCuisine":"Irish","telephone":"+1-843-712-2058","email":"theoleirishpub@gmail.com","address":{"@type":"PostalAddress","streetAddress":"1005 Withers Drive","addressLocality":"Myrtle Beach","addressRegion":"SC","postalCode":"29577","addressCountry":"US"}}
+</script>
+<style>
+:root{
+  --green:#0b6b3a; --green2:#13a35a; --neon:#39ff88; --gold:#f5b836; --stout:#1a0f08;
+  --cream:#f6ecd4; --ink:#070d09; --card:#0f1a13;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--ink);color:var(--cream);overflow-x:hidden;line-height:1.6}
+a{color:inherit}
+h1,h2,h3{font-family:"Uncial Antiqua",serif;font-weight:400;line-height:1.1}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{position:relative;padding:110px 0}
+.kicker{font-family:"Bebas Neue";letter-spacing:4px;color:var(--gold);font-size:1.2rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 28px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn-gold{background:var(--gold);color:#1a1205;box-shadow:0 0 0 0 rgba(245,184,54,.6);animation:pulse 2.4s infinite}
+.btn-ghost{background:transparent;color:var(--cream);border:2px solid var(--neon);box-shadow:0 0 18px rgba(57,255,136,.35) inset}
+@keyframes pulse{70%{box-shadow:0 0 0 18px rgba(245,184,54,0)}100%{box-shadow:0 0 0 0 rgba(245,184,54,0)}}
+
+/* scroll pint meter */
+#meter{position:fixed;right:14px;top:50%;transform:translateY(-50%);width:26px;height:160px;border:2px solid rgba(246,236,212,.5);border-radius:4px 4px 10px 10px;z-index:60;overflow:hidden;background:rgba(0,0,0,.4)}
+#meter i{position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(var(--cream) 0 12px,var(--stout) 12px)}
+#meter-label{position:fixed;right:6px;top:calc(50% + 90px);font:12px "Bebas Neue";letter-spacing:1px;z-index:60;color:var(--gold)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s}
+nav.solid{background:rgba(7,13,9,.85);backdrop-filter:blur(10px);border-bottom:1px solid rgba(57,255,136,.2)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:"Uncial Antiqua";font-size:1.4rem;text-decoration:none;color:var(--cream)}
+.logo span{color:var(--neon);text-shadow:0 0 12px var(--neon)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{text-decoration:none;font-weight:600;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--neon);transition:width .3s}
+nav ul a:hover::after{width:100%}
+.nav-call{background:var(--green);padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:800}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:90px;overflow:hidden;
+  background:radial-gradient(ellipse at 70% 40%,rgba(19,163,90,.35),transparent 55%),radial-gradient(ellipse at 10% 90%,rgba(245,184,54,.18),transparent 50%),var(--ink)}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;position:relative;z-index:2}
+.neon-open{display:inline-block;font-family:"Bebas Neue";font-size:1.4rem;letter-spacing:6px;color:#ff4d6d;border:2px solid #ff4d6d;padding:2px 14px;border-radius:8px;text-shadow:0 0 8px #ff4d6d,0 0 20px #ff4d6d;box-shadow:0 0 14px #ff4d6d,inset 0 0 10px #ff4d6d;animation:flicker 4s infinite;margin-bottom:18px}
+@keyframes flicker{0%,18%,22%,25%,53%,57%,100%{opacity:1}20%,24%,55%{opacity:.25}}
+.hero h1{font-size:clamp(3rem,8vw,6.8rem);text-shadow:0 0 30px rgba(57,255,136,.45)}
+.hero h1 .g{color:var(--neon);display:block}
+.gaelic{font-style:italic;color:var(--gold);margin:14px 0 8px;font-size:1.15rem}
+.hero p.lead{font-size:1.2rem;max-width:560px;opacity:.9;margin-bottom:30px}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.pint-wrap{display:flex;justify-content:center;filter:drop-shadow(0 30px 40px rgba(0,0,0,.7))}
+.pint-wrap svg{width:min(320px,70vw);height:auto;animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-14px) rotate(2deg)}}
+#beer{animation:fill 3.2s cubic-bezier(.6,.05,.3,1) .4s forwards;transform:translateY(100%);transform-box:fill-box}
+#foam{animation:foam 3.2s cubic-bezier(.6,.05,.3,1) .4s forwards;transform:translateY(420px)}
+@keyframes fill{to{transform:translateY(0)}}
+@keyframes foam{to{transform:translateY(0)}}
+.bub{animation:rise linear infinite;opacity:.6}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-300px);opacity:0}}
+.scroll-cue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-family:"Bebas Neue";letter-spacing:3px;opacity:.7;z-index:2;animation:bob 2s infinite}
+
+/* marquee */
+.marquee{background:var(--gold);color:#1a1205;overflow:hidden;white-space:nowrap;transform:rotate(-2deg) scale(1.05);margin:-10px 0;position:relative;z-index:5;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.marquee div{display:inline-block;padding:16px 0;font-family:"Bebas Neue";font-size:2rem;letter-spacing:2px;animation:scroll 30s linear infinite}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* about */
+#about .grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+#about h2{font-size:clamp(2.2rem,5vw,3.6rem);margin:10px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.stat{background:var(--card);border:1px solid rgba(57,255,136,.2);border-radius:16px;padding:20px;text-align:center}
+.stat b{display:block;font-family:"Bebas Neue";font-size:2.6rem;color:var(--neon);line-height:1}
+.badge-stack{position:relative;height:420px}
+.badge{position:absolute;border-radius:24px;padding:28px;font-family:"Bebas Neue";letter-spacing:2px;font-size:1.8rem;display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .4s}
+.badge:hover{transform:scale(1.08) rotate(0deg)!important;z-index:5}
+.b1{background:var(--green);width:62%;height:56%;top:0;left:0;transform:rotate(-6deg)}
+.b2{background:var(--gold);color:#1a1205;width:55%;height:48%;top:20%;right:0;transform:rotate(5deg)}
+.b3{background:#1f0f08;border:2px solid var(--gold);width:58%;height:44%;bottom:0;left:12%;transform:rotate(-2deg)}
+.b1 span,.b2 span,.b3 span{font-size:4rem;display:block}
+
+/* menu */
+#menu{background:linear-gradient(180deg,var(--ink),#08140d)}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head h2{font-size:clamp(2.4rem,6vw,4rem)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:34px}
+.tab{background:transparent;color:var(--cream);border:2px solid rgba(246,236,212,.25);padding:10px 20px;border-radius:999px;cursor:pointer;font-weight:600;transition:.2s}
+.tab.on,.tab:hover{border-color:var(--neon);color:var(--neon);box-shadow:0 0 14px rgba(57,255,136,.4)}
+#search{background:var(--card);border:2px solid rgba(246,236,212,.25);color:var(--cream);padding:10px 18px;border-radius:999px;min-width:230px;font:inherit}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;perspective:1000px}
+.item{background:linear-gradient(160deg,#12261a,#0a120d);border:1px solid rgba(57,255,136,.15);border-radius:20px;padding:24px;position:relative;transform-style:preserve-3d;transition:transform .15s,border-color .3s,opacity .4s;min-height:190px;overflow:hidden}
+.item:hover{border-color:var(--gold)}
+.item .emoji{font-size:2.6rem;transform:translateZ(40px);display:inline-block}
+.item h3{font-family:Inter;font-weight:800;font-size:1.15rem;margin:10px 0 6px;transform:translateZ(30px)}
+.item p{font-size:.92rem;opacity:.78;transform:translateZ(20px)}
+.price{position:absolute;top:20px;right:20px;background:var(--gold);color:#1a1205;font-family:"Bebas Neue";font-size:1.5rem;padding:2px 12px;border-radius:10px;transform:translateZ(50px) rotate(4deg)}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:1px;background:#ff4d6d;color:#fff;padding:3px 8px;border-radius:6px;margin-top:10px}
+.item.hide{display:none}
+.fine{font-size:.8rem;opacity:.6;text-align:center;margin-top:30px;font-style:italic}
+
+/* wheel */
+#luck{background:radial-gradient(circle at 50% 50%,rgba(19,163,90,.3),transparent 60%),#06100a;text-align:center;overflow:hidden}
+.wheel-box{position:relative;width:min(440px,88vw);margin:40px auto 30px}
+.wheel-box canvas{width:100%;height:auto;border-radius:50%;box-shadow:0 0 0 10px var(--gold),0 0 60px rgba(57,255,136,.5);transition:transform 5s cubic-bezier(.12,.75,.1,1)}
+.pointer{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:42px solid #ff4d6d;filter:drop-shadow(0 0 10px #ff4d6d);z-index:3}
+.hub{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;background:var(--ink);border:4px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.2rem;z-index:2}
+#result{min-height:70px;font-family:"Bebas Neue";font-size:2rem;letter-spacing:2px;color:var(--neon);text-shadow:0 0 14px var(--neon)}
+
+/* toast */
+#toast{text-align:center}
+.toast-card{max-width:760px;margin:30px auto 0;background:var(--card);border:2px dashed var(--gold);border-radius:24px;padding:40px 30px}
+#toast-text{font-family:"Uncial Antiqua";font-size:clamp(1.3rem,3vw,1.9rem);min-height:120px;display:flex;align-items:center;justify-content:center}
+
+/* visit */
+#visit .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px}
+.info-card{background:var(--card);border-radius:24px;padding:34px;border:1px solid rgba(57,255,136,.2)}
+.info-card h2{font-size:2.6rem;margin-bottom:20px}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(246,236,212,.1)}
+.row span{font-size:1.6rem}
+.row a{text-decoration:none;font-weight:700}
+.row a:hover{color:var(--neon)}
+.map{border-radius:24px;overflow:hidden;min-height:400px;border:3px solid var(--gold)}
+.map iframe{width:100%;height:100%;min-height:400px;border:0;filter:grayscale(.3) contrast(1.1)}
+.socials{display:flex;gap:12px;margin-top:22px}
+.socials a{padding:10px 18px;border-radius:999px;background:var(--green);text-decoration:none;font-weight:700}
+
+/* newsletter */
+#club{background:var(--green);text-align:center;padding:80px 0}
+#club h2{font-size:clamp(2rem,5vw,3.2rem)}
+#club form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+#club input[type=email]{padding:15px 22px;border-radius:999px;border:0;min-width:280px;font:inherit}
+
+footer{padding:40px 0 110px;text-align:center;opacity:.7;font-size:.9rem}
+footer small{display:block;margin-top:8px;opacity:.7}
+
+/* mobile bar */
+.mbar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:70;background:rgba(7,13,9,.95);backdrop-filter:blur(10px);border-top:1px solid var(--gold)}
+.mbar a{flex:1;text-align:center;padding:14px 0;text-decoration:none;font-weight:800;font-size:.9rem}
+.mbar a:nth-child(2){background:var(--gold);color:#1a1205}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s}
+.reveal.in{opacity:1;transform:none}
+
+/* shamrock rain */
+.rain{position:fixed;top:-60px;font-size:2rem;z-index:100;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+#egg-hint{font-size:.8rem;opacity:.5;margin-top:6px}
+
+@media(max-width:860px){
+  nav ul{display:none}
+  .hero-grid,#about .grid,#visit .grid{grid-template-columns:1fr}
+  .pint-wrap{order:-1}.pint-wrap svg{width:200px}
+  .badge-stack{height:340px}
+  .mbar{display:flex}
+  #meter,#meter-label{display:none}
+  section{padding:80px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#beer,#foam{transform:none}}
+</style>
+</head>
+<body>
+
+<div id="meter"><i></i></div><div id="meter-label">PINT 0%</div>
+
+<nav id="nav"><div class="wrap">
+  <a href="#hero" class="logo">The Ole' <span>Irish</span> Pub</a>
+  <ul><li><a href="#about">Our Story</a></li><li><a href="#menu">Menu</a></li><li><a href="#luck">Feelin' Lucky</a></li><li><a href="#visit">Visit</a></li></ul>
+  <a class="nav-call" href="tel:+18437122058">📞 843.712.2058</a>
+</div></nav>
+
+<!-- HERO -->
+<section id="hero" class="hero">
+  <canvas id="fx"></canvas>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="neon-open">OPEN</div>
+      <h1>Welcome Home,<span class="g">Friends.</span></h1>
+      <div class="gaelic">Do Bheatha 'Bhaile Cairde</div>
+      <p class="lead">Authentic Irish food with a modern twist, cold pints and the game on — right in the heart of Myrtle Beach.</p>
+      <div class="ctas">
+        <a href="#menu" class="btn btn-gold">🍀 See the Menu</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=1005+Withers+Drive+Myrtle+Beach+SC+29577" target="_blank" rel="noopener" class="btn btn-ghost">📍 Get Directions</a>
+      </div>
+    </div>
+    <div class="pint-wrap" aria-hidden="true">
+      <svg viewBox="0 0 200 300">
+        <defs>
+          <clipPath id="glass"><path d="M30 20 L170 20 L155 285 Q100 295 45 285 Z"/></clipPath>
+          <linearGradient id="stout" x1="0" x2="1"><stop offset="0" stop-color="#0d0603"/><stop offset=".5" stop-color="#3a1d0c"/><stop offset="1" stop-color="#0d0603"/></linearGradient>
+        </defs>
+        <g clip-path="url(#glass)">
+          <rect x="0" y="0" width="200" height="300" fill="rgba(255,255,255,.04)"/>
+          <rect id="beer" x="0" y="50" width="200" height="250" fill="url(#stout)"/>
+          <g id="foam"><path d="M0 30 Q25 18 50 30 T100 30 T150 30 T200 30 L200 56 L0 56Z" fill="#f6ecd4"/></g>
+          <g fill="#f6ecd4">
+            <circle class="bub" cx="70" cy="280" r="2" style="animation-duration:3s"/>
+            <circle class="bub" cx="100" cy="290" r="1.5" style="animation-duration:4s;animation-delay:1s"/>
+            <circle class="bub" cx="130" cy="285" r="2.5" style="animation-duration:3.5s;animation-delay:.5s"/>
+            <circle class="bub" cx="85" cy="290" r="1.2" style="animation-duration:2.6s;animation-delay:2s"/>
+          </g>
+        </g>
+        <path d="M30 20 L170 20 L155 285 Q100 295 45 285 Z" fill="none" stroke="rgba(246,236,212,.7)" stroke-width="3"/>
+        <path d="M45 30 L58 270" stroke="rgba(255,255,255,.25)" stroke-width="6" stroke-linecap="round"/>
+        <text x="100" y="180" text-anchor="middle" font-family="Uncial Antiqua" font-size="22" fill="#f5b836">Ole'</text>
+      </svg>
+    </div>
+  </div>
+  <div class="scroll-cue">▼ SCROLL TO POUR ▼</div>
+</section>
+
+<div class="marquee"><div>
+  ☘ FISH 'N CHIPS ☘ BANGERS & MASH ☘ SHEPHERD'S PIE ☘ IRISH EGG ROLLS ☘ COLD PINTS ☘ THE GAME'S ON ☘ SLÁINTE! ☘ FISH 'N CHIPS ☘ BANGERS & MASH ☘ SHEPHERD'S PIE ☘ IRISH EGG ROLLS ☘ COLD PINTS ☘ THE GAME'S ON ☘ SLÁINTE! &nbsp;
+</div></div>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap grid">
+  <div class="reveal">
+    <div class="kicker">WHERE FRIENDS, SPORT & GOOD TIMES MEET</div>
+    <h2>A little piece of Ireland in Myrtle Beach.</h2>
+    <p>The moment you walk through our friendly walls, you'll see why we take pride in the quality, originality and freshness of our food and drinks. You'll feel the host's Irish heritage in every corner — and every plate.</p>
+    <div class="stats">
+      <div class="stat"><b>100%</b>Irish Heart</div>
+      <div class="stat"><b>16</b>Menu Favorites</div>
+      <div class="stat"><b>∞</b>Craic</div>
+    </div>
+  </div>
+  <div class="badge-stack reveal">
+    <div class="badge b1"><div><span>🍺</span>COLD PINTS</div></div>
+    <div class="badge b2"><div><span>🏉</span>THE GAME'S ON</div></div>
+    <div class="badge b3"><div><span>🥧</span>REAL IRISH GRUB</div></div>
+  </div>
+</div></section>
+
+<!-- MENU -->
+<section id="menu"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">HUNGRY? GOOD.</div><h2>The Menu</h2></div>
+  <div class="controls reveal">
+    <button class="tab on" data-cat="all">All</button>
+    <button class="tab" data-cat="starter">Starters</button>
+    <button class="tab" data-cat="classic">Irish Classics</button>
+    <button class="tab" data-cat="sea">From the Sea</button>
+    <button class="tab" data-cat="sand">Sandwiches & Burgers</button>
+    <input id="search" type="search" placeholder="🔎 Search the menu…" aria-label="Search menu">
+  </div>
+  <div class="menu-grid" id="grid"></div>
+  <p class="fine">* Contains ingredients that are raw or undercooked. Consuming raw or undercooked meats, poultry, seafood, shellfish, or eggs may increase your risk of foodborne illness.</p>
+</div></section>
+
+<!-- WHEEL -->
+<section id="luck"><div class="wrap">
+  <div class="kicker reveal">CAN'T DECIDE?</div>
+  <h2 class="reveal" style="font-size:clamp(2.2rem,6vw,4rem)">Spin the Luck o' the Irish</h2>
+  <div class="wheel-box">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="600" height="600"></canvas>
+    <div class="hub">☘</div>
+  </div>
+  <button class="btn btn-gold" id="spin">🎲 SPIN IT!</button>
+  <div id="result"></div>
+</div></section>
+
+<!-- TOAST -->
+<section id="toast"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">RAISE A GLASS</div><h2>Irish Toast Generator</h2></div>
+  <div class="toast-card reveal">
+    <div id="toast-text">May the road rise up to meet you.</div>
+    <button class="btn btn-ghost" id="toast-btn" style="margin-top:20px">🍻 Give Me Another</button>
+    <div id="egg-hint">psst… type "slainte" anywhere on this page</div>
+  </div>
+</div></section>
+
+<!-- VISIT -->
+<section id="visit"><div class="wrap grid">
+  <div class="info-card reveal">
+    <div class="kicker">COME ON IN</div>
+    <h2>Find Us</h2>
+    <div class="row"><span>📍</span><div><a href="https://www.google.com/maps/dir/?api=1&destination=1005+Withers+Drive+Myrtle+Beach+SC+29577" target="_blank" rel="noopener">1005 Withers Drive<br>Myrtle Beach, SC 29577</a></div></div>
+    <div class="row"><span>📞</span><div><a href="tel:+18437122058">843.712.2058</a><br><small>Call for today's hours & game schedule</small></div></div>
+    <div class="row"><span>✉️</span><div><a href="mailto:theoleirishpub@gmail.com">theoleirishpub@gmail.com</a></div></div>
+    <div class="socials">
+      <a href="https://www.facebook.com/TheOleIrishPub/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/ole_pub" target="_blank" rel="noopener">X / Twitter</a>
+    </div>
+  </div>
+  <div class="map reveal">
+    <iframe loading="lazy" title="Map to The Ole' Irish Pub" src="https://www.google.com/maps?q=1005%20Withers%20Drive%20Myrtle%20Beach%20SC%2029577&output=embed&z=15"></iframe>
+  </div>
+</div></section>
+
+<!-- NEWSLETTER -->
+<section id="club"><div class="wrap">
+  <div class="kicker" style="color:#1a1205">JOIN THE CLAN</div>
+  <h2>Get Pub News & Specials</h2>
+  <p>Events, specials and game nights — straight to your inbox.</p>
+  <form action="https://gem.godaddy.com/signups/subscribe/12caf15cf5ad4847ae805db25c2de21d" method="post">
+    <input type="email" name="signup[email]" placeholder="you@email.com" required aria-label="Email">
+    <input type="hidden" name="form_id" value="1391473">
+    <button class="btn btn-gold" type="submit">Count Me In ☘</button>
+  </form>
+</div></section>
+
+<footer>
+  <div class="logo">The Ole' <span>Irish</span> Pub</div>
+  <p>Do Bheatha 'Bhaile Cairde — Welcome Home, Friends</p>
+  <small>© <span id="yr"></span> The Ole' Irish Pub · Myrtle Beach, SC</small>
+</footer>
+
+<div class="mbar">
+  <a href="tel:+18437122058">📞 Call</a>
+  <a href="#menu">🍀 Menu</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=1005+Withers+Drive+Myrtle+Beach+SC+29577" target="_blank" rel="noopener">📍 Directions</a>
+</div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---------- MENU DATA (from current site) ---------- */
+const MENU=[
+ {n:"Irish Egg Rolls",p:"6.95",d:"Corned beef, cabbage, potato, carrot & onion",c:"starter",e:"🥟",t:"HOUSE FAVE"},
+ {n:"Fish Bites",p:"6.95",d:"Bite-sized beer-battered fish with tartar sauce",c:"starter sea",e:"🐟"},
+ {n:"Shepherd Skins",p:"6.95",d:"Potato boats filled with Shepherd's pie beef, melted cheddar, scallions & sour cream",c:"starter",e:"🥔",t:"MUST TRY"},
+ {n:"Shrimp Cocktail",p:"6.95",d:"Served with cocktail sauce",c:"starter sea",e:"🍤"},
+ {n:"Chicken Tenders",p:"6.95",d:"Served with honey mustard dipping sauce",c:"starter",e:"🍗"},
+ {n:"Wings",p:"6.95",d:"Celery & ranch or blue cheese. Mild, Hot, Teriyaki, BBQ or Honey BBQ",c:"starter",e:"🔥"},
+ {n:"Basket O' Fries",p:"4.95",d:"Golden steak fries — try them with malt vinegar",c:"starter",e:"🍟"},
+ {n:"Wedge Salad",p:"6.95",d:"Iceberg, crumbled blue cheese, blue cheese dressing, tomato & bacon",c:"starter",e:"🥗"},
+ {n:"Fish 'n Chips",p:"11.95",d:"Beer-battered cod with fries & tartar sauce",c:"classic sea",e:"🐠",t:"CLASSIC"},
+ {n:"Shrimp 'n Chips",p:"12.95",d:"Fried, grilled or blackened with fries & cocktail sauce",c:"sea",e:"🦐"},
+ {n:"Fish Sandwich",p:"10.95",d:"Fried, grilled or blackened with lettuce, tomato & herb mayo on a hoagie with fries",c:"sea sand",e:"🥖"},
+ {n:"Grilled Chicken Sandwich",p:"8.95",d:"Roasted peppers, melted Swiss & herb mayo on a hoagie roll",c:"sand",e:"🥪"},
+ {n:"The Ole' Corned Beef Sandwich",p:"8.95",d:"Corned beef & melted Swiss on toasted white with Thousand Island & fries",c:"sand classic",e:"🥩",t:"SIGNATURE"},
+ {n:"Classic Hamburger*",p:"8.95",d:"A heap of ground beef with lettuce, tomato, onion & fries. Add cheese, grilled onions or bacon .75 each",c:"sand",e:"🍔"},
+ {n:"Shepherd's Pie",p:"10.95",d:"Minced beef with peas & carrots, topped with mashed potatoes",c:"classic",e:"🥧",t:"CLASSIC"},
+ {n:"Bangers & Mash",p:"11.95",d:"Irish sausages with mashed potatoes & Ole' Irish gravy",c:"classic",e:"🌭",t:"CLASSIC"}
+];
+const grid=document.getElementById('grid');
+grid.innerHTML=MENU.map(m=>`<div class="item" data-cat="${m.c}" data-name="${(m.n+' '+m.d).toLowerCase()}">
+  <div class="price">$${m.p}</div><div class="emoji">${m.e}</div><h3>${m.n}</h3><p>${m.d}</p>${m.t?`<span class="tag">${m.t}</span>`:''}</div>`).join('');
+let cat='all';
+function filter(){const q=document.getElementById('search').value.toLowerCase();
+  document.querySelectorAll('.item').forEach(el=>{const ok=(cat==='all'||el.dataset.cat.includes(cat))&&el.dataset.name.includes(q);el.classList.toggle('hide',!ok)})}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');cat=b.dataset.cat;filter()});
+document.getElementById('search').oninput=filter;
+/* 3D tilt */
+document.querySelectorAll('.item').forEach(el=>{
+  el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.03)`});
+  el.addEventListener('mouseleave',()=>el.style.transform='')});
+
+/* ---------- NAV + PINT METER ---------- */
+const nav=document.getElementById('nav'),mi=document.querySelector('#meter i'),ml=document.getElementById('meter-label');
+addEventListener('scroll',()=>{nav.classList.toggle('solid',scrollY>40);
+  const p=Math.min(100,Math.round(scrollY/(document.body.scrollHeight-innerHeight)*100));
+  mi.style.height=p+'%';ml.textContent=p>=100?'SLÁINTE!':'PINT '+p+'%'},{passive:true});
+
+/* ---------- REVEAL ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- HERO PARTICLES: floating shamrocks that dodge your cursor ---------- */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,mouse={x:-999,y:-999};
+function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
+cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+const P=Array.from({length:matchMedia('(max-width:860px)').matches?18:40},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,s:6+Math.random()*12,v:.2+Math.random()*.6,r:Math.random()*6,vr:(Math.random()-.5)*.02,a:.15+Math.random()*.45,gold:Math.random()<.2}));
+function clover(x,y,s,r,col){cx.save();cx.translate(x,y);cx.rotate(r);cx.fillStyle=col;
+  for(let i=0;i<3;i++){cx.rotate(Math.PI*2/3);cx.beginPath();cx.arc(0,-s*.55,s*.42,0,7);cx.arc(s*.3,-s*.25,s*.42,0,7);cx.fill()}
+  cx.fillRect(-s*.07,0,s*.14,s*1.1);cx.restore()}
+(function loop(){cx.clearRect(0,0,W,H);
+  for(const p of P){p.y-=p.v;p.r+=p.vr;const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
+    if(d<120){p.x+=dx/d*3;p.y+=dy/d*3}
+    if(p.y<-30){p.y=H+30;p.x=Math.random()*W}
+    clover(p.x,p.y,p.s,p.r,p.gold?`rgba(245,184,54,${p.a})`:`rgba(57,255,136,${p.a})`)}
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(loop)})();
+
+/* ---------- SPIN THE WHEEL ---------- */
+const picks=["Fish 'n Chips","Bangers & Mash","Shepherd's Pie","Irish Egg Rolls","Shepherd Skins","Corned Beef Sandwich","Wings","Shrimp 'n Chips"];
+const wc=document.getElementById('wheel'),w=wc.getContext('2d'),N=picks.length,seg=Math.PI*2/N,cols=['#0b6b3a','#f5b836','#13a35a','#2a160b'];
+picks.forEach((t,i)=>{const a=-Math.PI/2+i*seg;w.beginPath();w.moveTo(300,300);w.arc(300,300,298,a,a+seg);w.fillStyle=cols[i%4];w.fill();
+  w.save();w.translate(300,300);w.rotate(a+seg/2);w.textAlign='right';w.fillStyle=(i%4===1)?'#1a1205':'#f6ecd4';w.font='bold 24px Inter';w.fillText(t,280,8);w.restore()});
+let rot=0,spinning=false;
+document.getElementById('spin').onclick=()=>{if(spinning)return;spinning=true;const res=document.getElementById('result');res.textContent='🍀 Feelin\' lucky…';
+  const win=Math.floor(Math.random()*N),segDeg=360/N,target=360-(win+.5)*segDeg;
+  rot+=360*6+((target-(rot%360))+360)%360;wc.style.transform=`rotate(${rot}deg)`;
+  setTimeout(()=>{res.innerHTML=`Tonight you're havin' the <u>${picks[win]}</u>! ☘`;rain(25);spinning=false},5100)};
+
+/* ---------- TOASTS (traditional Irish blessings) ---------- */
+const toasts=["May the road rise up to meet you.","May the wind be always at your back.","Sláinte! — To your health!","May you be in heaven a half hour before the devil knows you're dead.","Here's to a long life and a merry one.","May your glass be ever full.","May the roof above us never fall in, and the friends below it never fall out.","Health and long life to you."];
+let ti=0;document.getElementById('toast-btn').onclick=()=>{ti=(ti+1+Math.floor(Math.random()*(toasts.length-1)))%toasts.length;
+  const el=document.getElementById('toast-text');el.style.opacity=0;setTimeout(()=>{el.textContent=toasts[ti];el.style.opacity=1},250)};
+document.getElementById('toast-text').style.transition='opacity .25s';
+
+/* ---------- SHAMROCK RAIN + "slainte" EASTER EGG ---------- */
+function rain(n){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='rain';s.textContent=Math.random()<.2?'🍺':'☘️';
+  s.style.left=Math.random()*100+'vw';s.style.animationDuration=(2+Math.random()*3)+'s';s.style.fontSize=(1.2+Math.random()*2)+'rem';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),5200)}}
+let buf='';addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;buf=(buf+e.key.toLowerCase()).slice(-7);if(buf==='slainte'){rain(80);buf=''}});
+</script>
+</body>
+</html>
